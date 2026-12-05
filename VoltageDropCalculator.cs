@@ -103,8 +103,11 @@ namespace VoltageDrop
 
             WireType? wireType = null;
             try { wireType = c.WireType; } catch { }
-            input.Aluminum = wireType?.WireMaterial?.Name?.IndexOf("alum", StringComparison.OrdinalIgnoreCase) >= 0;
-            input.Steel = wireType?.Conduit == WireConduitType.Steel;
+            Document doc = c.Document;
+            string materialName = wireType == null ? "" : ResolveName(doc, wireType.WireMaterial);
+            string conduitName = wireType == null ? "" : ResolveName(doc, wireType.Conduit);
+            input.Aluminum = materialName.IndexOf("alum", StringComparison.OrdinalIgnoreCase) >= 0;
+            input.Steel = conduitName.IndexOf("steel", StringComparison.OrdinalIgnoreCase) >= 0;
             r.Material = input.Aluminum ? "Al" : "Cu";
             r.Conduit = input.Steel ? "Steel" : "Non-mag";
 
@@ -366,6 +369,15 @@ namespace VoltageDrop
         }
 
         // ------------------------------------------------------------------ helpers
+
+        /// <summary>Wire material and conduit type may come back as an element id, an element or an enum value.</summary>
+        private static string ResolveName(Document doc, object? value) => value switch
+        {
+            ElementId id => doc.GetElement(id)?.Name ?? "",
+            Element e => e.Name,
+            null => "",
+            _ => value.ToString() ?? ""
+        };
 
         private static string SafeString(Func<string?> get)
         {
