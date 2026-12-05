@@ -4,6 +4,14 @@ A Revit add-in that checks voltage drop on every power circuit in the model, for
 
 It appears in **Electrical Tools › Circuits › Voltage Drop**. If a separate Transformer Sizing add-in is installed, both share that tab.
 
+## Install without building
+
+Ready-built copies are in the [`installable`](installable) folder, which GitHub Actions rebuilds on every push to `main`:
+
+1. Close Revit.
+2. Open `installable\Revit2025` (or `Revit2026`) and double-click **install.bat**.
+3. Start Revit and click **Always Load** when asked.
+
 ## Build and install
 
 ```
